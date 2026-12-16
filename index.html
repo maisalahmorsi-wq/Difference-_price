@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظومة مراجعة وتدقيق شيتات فروق الأسعار والتعويضات | قانون 182 لسنة 2018</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1e4368;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --shadow: 0 4px 16px rgba(15, 41, 66, 0.07);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 1.25rem 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #059669;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-light:hover {
+      background: #f8fafc;
+    }
+
+    .btn-danger-sm {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger-sm:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    main {
+      max-width: 1440px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem 3rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--surface);
+      padding: 0.45rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 0.65rem 1.25rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      border-right: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .kpi-card.info { border-right-color: var(--accent); }
+    .kpi-card.success { border-right-color: var(--success); }
+    .kpi-card.warning { border-right-color: var(--warning); }
+    .kpi-card.danger { border-right-color: var(--danger); }
+
+    .kpi-label {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 1180px;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0.75rem 0.6rem;
+      text-align: center;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.65rem 0.55rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    td input, td select {
+      width: 100%;
+      min-width: 75px;
+      padding: 0.35rem 0.45rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    td input.text-right {
+      text-align: right;
+      min-width: 145px;
+    }
+
+    .num {
+      font-family: "Consolas", "Courier New", monospace;
+      font-weight: 600;
+      direction: ltr;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: var(--success-bg);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .badge-warn {
+      background: var(--warning-bg);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .badge-err {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .audit-item {
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.65rem;
+      border-right: 4px solid;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .audit-item.err {
+      background: var(--danger-bg);
+      border-right-color: var(--danger);
+    }
+
+    .audit-item.warn {
+      background: var(--warning-bg);
+      border-right-color: var(--warning);
+    }
+
+    .audit-item.ok {
+      background: var(--success-bg);
+      border-right-color: var(--success);
+    }
+
+    .formula-box {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-family: "Consolas", monospace;
+      font-size: 0.85rem;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      position: relative;
+      margin-top: 0.5rem;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.5rem;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: none;
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .chart-row {
+      margin-bottom: 0.9rem;
+    }
+
+    .chart-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .chart-track {
+      background: #e2e8f0;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chart-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    @media print {
+      header, .tabs, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        break-inside: avoid;
+      }
+      .tab-content {
+        display: block !important;
+      }
+      #tab-formulas, #tab-calculator {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="24" height="24" fill="none" stroke="#38bdf8" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>منظومة مراجعة وتدقيق فروق الأسعار والتعويضات</h1>
+        <p>المكتب الفني ومراجعة العقود | طبقاً لأحكام قانون التعاقدات 182 لسنة 2018 ونشرات CAPMAS</p>
+      </div>
+    </div>
+    <div class="header-actions no-print">
+      <label class="btn btn-outline" style="cursor:pointer;">
+        <span>استيراد CSV</span>
+        <input type="file" id="csvUpload" accept=".csv" style="display:none;" />
+      </label>
+      <button class="btn btn-success" onclick="exportAuditCSV()">تصدير شيت المراجعة CSV</button>
+      <button class="btn btn-primary" onclick="window.print()">طباعة محضر المراجعة</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <nav class="tabs no-print">
+    <button class="tab-btn active" onclick="switchTab('tab-audit', this)">1. شيت التدقيق ومراجعة المستخلصات</button>
+    <button class="tab-btn" onclick="switchTab('tab-dashboard', this)">2. التقرير التحليلي وملاحظات المراجعة</button>
+    <button class="tab-btn" onclick="switchTab('tab-calculator', this)">3. حاسبة المعادلة الفورية (K)</button>
+    <button class="tab-btn" onclick="switchTab('tab-formulas', this)">4. مكتبة معادلات Excel الجاهزة</button>
+  </nav>
+
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <span>البيانات التعاقدية الأساسية للمشروع (Contract Baseline)</span>
+      </div>
+      <span id="weightStatusBadge" class="badge badge-ok">الأساس التعاقدي جاهز للتدقيق</span>
+    </div>
+    <div class="grid-4">
+      <div class="form-group">
+        <label>اسم المشروع / العملية</label>
+        <input type="text" id="projectName" class="form-control" value="مشروع إنشاء محطة رفع وشبكات انحدار - المرحلة الثانية" oninput="recalculateAll()" />
+      </div>
+      <div class="form-group">
+        <label>رقم المستخلص الجاري المراجع</label>
+        <input type="text" id="certNumber" class="form-control" value="مستخلص جاري رقم (7)" oninput="recalculateAll()" />
+      </div>
+      <div class="form-group">
+        <label>تاريخ الأساس (فتح المظاريف / الإسناد)</label>
+        <input type="month" id="baseDate" class="form-control" value="2024-03" oninput="recalculateAll()" />
+      </div>
+      <div class="form-group">
+        <label>نسبة الدفعة المقدمة المخصومة (%)</label>
+        <input type="number" id="advancePct" class="form-control" value="15" min="0" max="100" step="0.5" oninput="recalculateAll()" />
+      </div>
+      <div class="form-group">
+        <label>المعامل الثابت غير الخاضع للتعديل (a)</label>
+        <input type="number" id="fixedCoeff" class="form-control" value="0.15" min="0" max="1" step="0.01" oninput="recalculateAll()" />
+      </div>
+      <div class="form-group">
+        <label>أسلوب تطبيق الدفعة المقدمة</label>
+        <select id="advanceRule" class="form-control" onchange="recalculateAll()">
+          <option value="deduct">تُستبعد من القيمة الخاضعة للفروق (قانون 182)</option>
+          <option value="no_deduct">لا تُستبعد (طبقاً لشروط خاصة بالعقد)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>قاعدة التأخير (المادة 95 - أيهما أقل)</label>
+        <select id="delayRule" class="form-control" onchange="recalculateAll()">
+          <option value="min_rule">تطبيق رقم شهر البرنامج الزمني أو التنفيذ أيهما أقل</option>
+          <option value="exec_only">اعتماد رقم شهر التنفيذ الفعلي (تأخير مبرر)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>دقة تقريب معامل التغير (K)</label>
+        <select id="roundDecimals" class="form-control" onchange="recalculateAll()">
+          <option value="4" selected>4 منازل عشرية (القياسي)</option>
+          <option value="6">6 منازل عشرية</option>
+          <option value="2">منزلتان عشريتان</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpi-grid">
+    <div class="kpi-card info">
+      <span class="kpi-label">إجمالي قيمة الأعمال المنفذة بالمستخلص</span>
+      <span class="kpi-value" id="kpiTotalWork">0.00</span>
+      <span class="kpi-sub">جنيه مصري (قبل استبعاد الدفعة المقدمة)</span>
+    </div>
+    <div class="kpi-card warning">
+      <span class="kpi-label">مطالبة فروق الأسعار المقدمة من المقاول</span>
+      <span class="kpi-value" id="kpiClaimed">0.00</span>
+      <span class="kpi-sub">إجمالي الفروق المدرجة بشيت المقاول</span>
+    </div>
+    <div class="kpi-card success">
+      <span class="kpi-label">صافي فروق الأسعار المعتمدة بعد التدقيق</span>
+      <span class="kpi-value" id="kpiApproved">0.00</span>
+      <span class="kpi-sub">المستحق الفعلي طبقاً للمعادلة والقانون</span>
+    </div>
+    <div class="kpi-card danger">
+      <span class="kpi-label">إجمالي الاستبعادات والوفورات المحققة</span>
+      <span class="kpi-value" id="kpiVariance">0.00</span>
+      <span class="kpi-sub" id="kpiVariancePct">نسبة الانحراف: 0.00%</span>
+    </div>
+  </section>
+
+  <div id="tab-audit" class="tab-content active">
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span>جدول مراجعة وتدقيق بنود فروق الأسعار (Audit Sheet)</span>
+        </div>
+        <div class="no-print" style="display:flex; gap:0.5rem;">
+          <button class="btn btn-light" onclick="loadSampleData()">إعادة تحميل بيانات تجريبية</button>
+          <button class="btn btn-primary" onclick="addNewRow()">+ إضافة بند جديد</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="auditTable">
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>وصف البند / المكون الرئيسي</th>
+              <th>قيمة الأعمال<br>(جنيه)</th>
+              <th>الوزن<br>(b)</th>
+              <th>رقم الأساس<br>(Io)</th>
+              <th>رقم البرنامج<br>(Ip - المخطط)</th>
+              <th>رقم التنفيذ<br>(Ie - الفعلي)</th>
+              <th>حالة البرنامج<br>الزمني</th>
+              <th>مطالبة المقاول<br>(جنيه)</th>
+              <th>معامل التغير<br>المدقق (K)</th>
+              <th>المستحق المدقق<br>(جنيه)</th>
+              <th>الفرق / الانحراف<br>(جنيه)</th>
+              <th>حالة التدقيق</th>
+              <th class="no-print">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="tab-dashboard" class="tab-content">
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">تقرير الملاحظات الهندسية والمالية المكتشفة آلياً</div>
+        </div>
+        <div id="auditFindingsContainer"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">مقارنة المطالبة المقدمة مقابل المستحق المعتمد لكل بند</div>
+        </div>
+        <div id="comparisonChartContainer"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">قائمة الفحص التعاقدي الإلزامية (Contractual Audit Checklist)</div>
+      </div>
+      <div class="grid-2" id="checklistContainer"></div>
+    </section>
+  </div>
+
+  <div id="tab-calculator" class="tab-content">
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">حاسبة التدقيق السريع لبند متعدد المكونات (Multi-Component Formula)</div>
+      </div>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">
+        المعادلة القياسية: <strong>ΔP = V × (1 - Adv%) × [ b₁ × ((I₁ - I₀₁)/I₀₁) + b₂ × ((I₂ - I₀₂)/I₀₂) + ... ]</strong> مع التحقق من أن <strong>a + Σb = 1.0000</strong>
+      </p>
+      <div class="grid-4" style="margin-bottom:1rem;">
+        <div class="form-group">
+          <label>قيمة المستخلص للبند (V)</label>
+          <input type="number" id="calcV" class="form-control" value="1000000" oninput="runQuickCalc()" />
+        </div>
+        <div class="form-group">
+          <label>نسبة الدفعة المقدمة (%)</label>
+          <input type="number" id="calcAdv" class="form-control" value="15" oninput="runQuickCalc()" />
+        </div>
+        <div class="form-group">
+          <label>المعامل الثابت (a)</label>
+          <input type="number" id="calcA" class="form-control" value="0.20" step="0.01" oninput="runQuickCalc()" />
+        </div>
+        <div class="form-group">
+          <label>وزن الحديد (b1)</label>
+          <input type="number" id="calcB1" class="form-control" value="0.35" step="0.01" oninput="runQuickCalc()" />
+        </div>
+        <div class="form-group">
+          <label>أساس الحديد (Io1) / حالي (I1)</label>
+          <div style="display:flex; gap:0.4rem;">
+            <input type="number" id="calcIo1" class="form-control" value="38500" oninput="runQuickCalc()" />
+            <input type="number" id="calcI1" class="form-control" value="44200" oninput="runQuickCalc()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>وزن الأسمنت (b2)</label>
+          <input type="number" id="calcB2" class="form-control" value="0.25" step="0.01" oninput="runQuickCalc()" />
+        </div>
+        <div class="form-group">
+          <label>أساس الأسمنت (Io2) / حالي (I2)</label>
+          <div style="display:flex; gap:0.4rem;">
+            <input type="number" id="calcIo2" class="form-control" value="2100" oninput="runQuickCalc()" />
+            <input type="number" id="calcI2" class=
